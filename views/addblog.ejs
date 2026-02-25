@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title>Create New Post</title>
+</head>
+<body class="text-slate-100">
+    <%- include('./partials/nav') %>
+
+    <main class="max-w-4xl mx-auto px-6 py-12 relative z-10">
+        <div class="mb-10 animate-fade-in-up">
+            <h1 class="font-serif text-4xl md:text-5xl font-bold text-slate-100 mb-3">Create New Post</h1>
+            <p class="text-slate-400 text-lg">Share your thoughts with the world</p>
+        </div>
+
+        <form action="/blog" method="post" enctype="multipart/form-data" class="space-y-8">
+            <!-- Cover Image Card -->
+            <div class="bg-slate-800/40 backdrop-blur-xl border border-slate-700/40 rounded-2xl p-6 md:p-8 hover:border-slate-600/60 transition-all duration-300 card-glow animate-fade-in-up" style="animation-delay: 0.1s; opacity: 0;">
+                <label for="coverimage" class="block text-slate-200 font-semibold mb-4 text-lg">
+                    Cover Image
+                    <span class="text-slate-500 text-sm font-normal ml-2">(Required)</span>
+                </label>
+                <div class="relative">
+                    <input 
+                        type="file" 
+                        id="coverimage" 
+                        name="coverimage" 
+                        accept="image/*"
+                        class="block w-full text-sm text-slate-300 file:mr-4 file:py-3 file:px-6 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-gradient-to-r file:from-slate-700/60 file:to-slate-600/60 file:text-slate-200 hover:file:from-slate-700 hover:file:to-slate-600 file:cursor-pointer cursor-pointer file:border file:border-slate-600/50 file:transition-all file:hover:scale-105 bg-slate-900/60 border-2 border-dashed border-slate-700/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-600/50 focus:border-slate-600/70 transition-all hover:border-slate-600/70"
+                        required
+                    >
+                </div>
+                <p class="mt-3 text-sm text-slate-500 flex items-center">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Upload a high-quality image that represents your story
+                </p>
+            </div>
+
+            <!-- Title Card -->
+            <div class="bg-slate-800/40 backdrop-blur-xl border border-slate-700/40 rounded-2xl p-6 md:p-8 hover:border-slate-600/60 transition-all duration-300 card-glow animate-fade-in-up" style="animation-delay: 0.2s; opacity: 0;">
+                <label for="title" class="block text-slate-200 font-semibold mb-4 text-lg">
+                    Title
+                    <span class="text-slate-500 text-sm font-normal ml-2">(Required)</span>
+                </label>
+                <input 
+                    type="text" 
+                    id="title" 
+                    name="title" 
+                    placeholder="Enter a compelling title..."
+                    class="w-full px-5 py-4 bg-slate-900/60 border-2 border-slate-700/50 rounded-xl text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-600/50 focus:border-slate-600/70 transition-all duration-300 text-xl font-medium"
+                    required
+                >
+            </div>
+
+            <!-- Body Card -->
+            <div class="bg-slate-800/40 backdrop-blur-xl border border-slate-700/40 rounded-2xl p-6 md:p-8 hover:border-slate-600/60 transition-all duration-300 card-glow animate-fade-in-up" style="animation-delay: 0.3s; opacity: 0;">
+                <label for="body" class="block text-slate-200 font-semibold mb-4 text-lg">
+                    Content
+                    <span class="text-slate-500 text-sm font-normal ml-2">(Required)</span>
+                </label>
+                <textarea 
+                    id="body" 
+                    name="body" 
+                    rows="14"
+                    placeholder="Write your story here... Be thoughtful, be creative, be yourself."
+                    class="w-full px-5 py-4 bg-slate-900/60 border-2 border-slate-700/50 rounded-xl text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-600/50 focus:border-slate-600/70 transition-all duration-300 resize-none leading-relaxed text-base"
+                    required
+                ></textarea>
+                <p class="mt-3 text-sm text-slate-500">Your content will be displayed exactly as you write it</p>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="flex items-center justify-between pt-6 animate-fade-in-up" style="animation-delay: 0.4s; opacity: 0;">
+                <a href="/" class="text-slate-400 hover:text-slate-200 transition-colors font-medium flex items-center group">
+                    <svg class="w-5 h-5 mr-2 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    Cancel
+                </a>
+                <button 
+                    type="submit" 
+                    class="px-10 py-4 bg-gradient-to-r from-slate-700/60 to-slate-600/60 hover:from-slate-700 hover:to-slate-600 text-slate-100 rounded-xl transition-all duration-300 font-semibold border border-slate-600/50 hover:scale-105 hover:shadow-xl hover:shadow-slate-900/50 flex items-center"
+                >
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    Publish Post
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <%- include('./partials/footer') %>
+    <%- include('./partials/scripts') %>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title><%= blog.title %></title>
+</head>
+<body class="text-slate-100">
+    <%- include('./partials/nav') %>
+
+    <main class="max-w-4xl mx-auto px-6 py-12 relative z-10">
+        <!-- Article Header -->
+        <article class="animate-fade-in-up">
+            <header class="mb-12">
+                <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-slate-100 mb-8 leading-[1.1] tracking-tight">
+                    <%= blog.title %>
+                </h1>
+                
+                <!-- Author Info -->
+                <div class="flex items-center space-x-4 mb-8 pb-8 border-b border-slate-700/40">
+                    <div class="relative group">
+                        <img src="<%= blog.createdby.profileimageurl %>" alt="<%= blog.createdby.fullname %>" class="w-14 h-14 rounded-full border-2 border-slate-700/50 object-cover transition-transform duration-300 group-hover:scale-110 group-hover:border-slate-600/70">
+                        <div class="absolute inset-0 rounded-full bg-gradient-to-br from-blue-500/20 to-purple-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div>
+                        <p class="text-slate-200 font-semibold text-lg"><%= blog.createdby.fullname %></p>
+                        <p class="text-slate-400 text-sm">Author</p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Cover Image -->
+            <div class="mb-16 rounded-2xl overflow-hidden border border-slate-700/40 bg-slate-800/40 backdrop-blur-sm shadow-2xl group">
+                <img src="<%= blog.coverimageurl %>" alt="<%= blog.title %>" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="eager">
+            </div>
+
+            <!-- Article Body -->
+            <div class="prose prose-invert prose-lg max-w-none">
+                <div class="text-slate-200 leading-relaxed text-lg md:text-xl space-y-8 whitespace-pre-wrap font-light tracking-wide">
+                    <%= blog.body %>
+                </div>
+            </div>
+        </article>
+
+        <!-- Comments Section -->
+        <section class="mt-20 pt-12 border-t border-slate-700/40">
+            <div class="flex items-center justify-between mb-10">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-slate-100">
+                    Comments
+                    <span class="text-slate-400 font-normal text-xl ml-2">(<%= comments.length %>)</span>
+                </h2>
+                <div class="hidden md:block h-px flex-1 bg-gradient-to-r from-transparent via-slate-600/30 to-transparent ml-6"></div>
+            </div>
+
+            <!-- Comment Form -->
+            <% if (locals.user) { %>
+                <form action="/blog/<%= blog._id %>/comment" method="post" class="mb-12">
+                    <div class="bg-slate-800/40 backdrop-blur-xl border border-slate-700/40 rounded-2xl p-6 md:p-8 hover:border-slate-600/60 transition-all duration-300 card-glow">
+                        <label for="content" class="block text-slate-200 font-semibold mb-4 text-lg">Add a Comment</label>
+                        <textarea 
+                            id="content"
+                            name="content" 
+                            placeholder="Share your thoughts..." 
+                            rows="5"
+                            class="w-full px-5 py-4 bg-slate-900/60 border border-slate-700/50 rounded-xl text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-600/50 focus:border-slate-600/70 transition-all duration-300 resize-none text-base leading-relaxed"
+                            required
+                        ></textarea>
+                        <button 
+                            type="submit" 
+                            class="mt-5 px-8 py-3 bg-gradient-to-r from-slate-700/60 to-slate-600/60 hover:from-slate-700 hover:to-slate-600 text-slate-100 rounded-xl transition-all duration-300 font-medium border border-slate-600/50 hover:scale-105 hover:shadow-lg hover:shadow-slate-900/50"
+                        >
+                            Post Comment
+                        </button>
+                    </div>
+                </form>
+            <% } else { %>
+                <div class="mb-12 bg-slate-800/40 backdrop-blur-xl border border-slate-700/40 rounded-2xl p-8 text-center card-glow">
+                    <svg class="w-12 h-12 text-slate-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                    </svg>
+                    <p class="text-slate-400 mb-6 text-lg">Sign in to join the conversation</p>
+                    <a href="/user/signin" class="inline-flex items-center px-8 py-3 bg-gradient-to-r from-slate-700/60 to-slate-600/60 hover:from-slate-700 hover:to-slate-600 text-slate-100 rounded-xl transition-all duration-300 font-medium border border-slate-600/50 hover:scale-105 hover:shadow-lg hover:shadow-slate-900/50">
+                        Sign In
+                    </a>
+                </div>
+            <% } %>
+
+            <!-- Comments List -->
+            <div class="space-y-6">
+                <% if (comments.length === 0) { %>
+                    <div class="text-center py-16 text-slate-400">
+                        <svg class="w-16 h-16 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                        </svg>
+                        <p class="text-lg">No comments yet. Be the first to share your thoughts!</p>
+                    </div>
+                <% } else { %>
+                    <% comments.forEach((comment, index) => { %>
+                        <div class="bg-slate-800/40 backdrop-blur-xl border border-slate-700/40 rounded-2xl p-6 hover:border-slate-600/60 transition-all duration-300 hover:shadow-xl hover:shadow-slate-900/30 animate-fade-in-up" style="animation-delay: <%= index * 0.1 %>s; opacity: 0;">
+                            <div class="flex items-start space-x-4">
+                                <% if (comment.createdby) { %>
+                                    <div class="relative group">
+                                        <img src="<%= comment.createdby.profileimageurl %>" alt="<%= comment.createdby.fullname %>" class="w-12 h-12 rounded-full border-2 border-slate-700/50 object-cover flex-shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:border-slate-600/70">
+                                        <div class="absolute inset-0 rounded-full bg-gradient-to-br from-blue-500/20 to-purple-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <p class="text-slate-200 font-semibold mb-2"><%= comment.createdby.fullname %></p>
+                                        <p class="text-slate-300 leading-relaxed whitespace-pre-wrap text-base"><%= comment.content %></p>
+                                    </div>
+                                <% } else { %>
+                                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-slate-700/60 to-slate-800/60 border-2 border-slate-700/50 flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <p class="text-slate-400 font-semibold mb-2">Unknown User</p>
+                                        <p class="text-slate-300 leading-relaxed whitespace-pre-wrap text-base"><%= comment.content %></p>
+                                    </div>
+                                <% } %>
+                            </div>
+                        </div>
+                    <% }); %>
+                <% } %>
+            </div>
+        </section>
+    </main>
+
+    <%- include('./partials/footer') %>
+    <%- include('./partials/scripts') %>
+</body>
+</html>
